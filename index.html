@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一件の地図｜One Incident Worksheet</title>
+<style>
+  :root{
+    --ink:#2b2b26; --paper:#f4f1ea; --card:#ece8e2; --green:#46685a; --rust:#b0562f;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 56px;}
+  h1{font-size:28px;margin:0 0 6px;}
+  .sub{color:#5c594f;margin:0 0 28px;line-height:1.7;}
+  label{display:block;font-weight:700;margin:26px 0 8px;}
+  label .en{font-weight:400;color:#8a857a;font-size:13px;margin-left:8px;}
+  .hint{font-size:13px;color:#5c594f;margin:0 0 8px;line-height:1.6;}
+  textarea{width:100%;min-height:110px;padding:12px;border:1px solid #cfc9bc;
+           border-radius:8px;background:#fff;font:inherit;line-height:1.7;resize:vertical;}
+  textarea:focus{outline:2px solid var(--green);outline-offset:1px;}
+  .next{border-left:6px solid var(--green);background:var(--card);
+        padding:14px 16px;border-radius:0 8px 8px 0;margin-top:30px;}
+  .next textarea{background:#fff;}
+  .bar{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap;}
+  button{border:0;border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer;}
+  .print{background:var(--green);color:#fff;}
+  .clear{background:#ddd6c8;color:var(--ink);}
+  footer{margin-top:40px;font-size:13px;color:#8a857a;line-height:1.7;}
+  .rule{height:2px;background:var(--rust);border:0;margin:18px 0 4px;width:120px;}
+  @media print{ .bar{display:none;} textarea{border:1px solid #999;} }
+</style>
+</head>
+<body>
+<main>
+  <h1>一件の地図</h1>
+  <hr class="rule">
+  <p class="sub">起きたことを、3つに分けて書くシートです。<br>
+  一件を一件に戻すと、次の一手が見えてきます。</p>
+
+  <label for="title">件名 <span class="en">What is this incident?</span></label>
+  <textarea id="title" style="min-height:56px" placeholder="例：取引先への返信が、月曜の期限を過ぎた"></textarea>
+
+  <label for="facts">1. 事実 <span class="en">Facts — what actually happened</span></label>
+  <p class="hint">起きた出来事だけを書く。解釈や、自分への評価は入れない。</p>
+  <textarea id="facts" placeholder="例：返信期限は月曜だった。水曜の朝に送った。先方から催促は来ていない。"></textarea>
+
+  <label for="feelings">2. そのときの思い・感情 <span class="en">Thoughts and feelings at the time</span></label>
+  <p class="hint">頭の中で言っていた言葉を、そのまま書く。</p>
+  <textarea id="feelings" placeholder="例：「またやった」「もう信用されない」と思った。胃が重かった。"></textarea>
+
+  <label for="notyet">3. まだ起きていないこと <span class="en">What has not happened yet</span></label>
+  <p class="hint">怖れていることのうち、現実にはまだ起きていないものを書く。</p>
+  <textarea id="notyet" placeholder="例：契約が切れたわけではない。先方が怒っていると決まったわけでもない。"></textarea>
+
+  <div class="next">
+    <label for="nextstep" style="margin-top:0">次の一手 <span class="en">My next step</span></label>
+    <p class="hint">責任は残す。謝罪・修正・再発防止があるなら、それもここに入る。裁きではなく、一手を書く。</p>
+    <textarea id="nextstep" placeholder="例：今日中に、遅れたお詫びと現状を一報する。"></textarea>
+  </div>
+
+  <div class="bar">
+    <button class="print" onclick="window.print()">印刷する</button>
+    <button class="clear" onclick="clearAll()">全部消す</button>
+  </div>
+
+  <footer>
+    入力内容はこのブラウザの中にだけ自動保存されます（サーバーには送られません）。<br>
+    One Incident Worksheet — from the practice of Kosei Domoto, happinessline.com
+  </footer>
+</main>
+<script>
+  const ids = ["title","facts","feelings","notyet","nextstep"];
+  const key = "one-incident-worksheet-v1";
+  const saved = JSON.parse(localStorage.getItem(key) || "{}");
+  ids.forEach(id=>{
+    const el = document.getElementById(id);
+    if(saved[id]) el.value = saved[id];
+    el.addEventListener("input", ()=>{
+      const data = {};
+      ids.forEach(i=> data[i] = document.getElementById(i).value);
+      localStorage.setItem(key, JSON.stringify(data));
+    });
+  });
+  function clearAll(){
+    if(!confirm("書いた内容を全部消しますか？")) return;
+    ids.forEach(id=> document.getElementById(id).value = "");
+    localStorage.removeItem(key);
+  }
+</script>
+</body>
+</html>
